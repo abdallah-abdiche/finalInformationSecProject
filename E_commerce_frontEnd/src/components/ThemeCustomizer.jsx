@@ -67,7 +67,7 @@ function ThemeCustomizer() {
         <textarea
           className="theme-textarea"
           rows={14}
-          placeholder={'.hero-title {\n  color: #c9a227;\n}'}
+          placeholder={'Enter your color'}
           value={css}
           onChange={(e) => setCss(e.target.value)}
         />

@@ -8,6 +8,7 @@ import AdminOrders from './AdminOrders';
 import AdminCustomers from './AdminCustomers';
 import AdminSupport from './AdminSupport';
 import AdminThemes from './AdminThemes';
+import AdminNotifications from './AdminNotifications';
 import Footer from '../Footer';
 import '../../css/Admin.css';
 
@@ -31,7 +32,7 @@ function AdminLayout() {
           </Link>
 
           {/* Navigation Pills */}
-          <nav>
+          <nav className="admin-nav">
             <div className="admin-nav-tabs">
               <button
                 className={`admin-tab-btn ${activeTab === 'dashboard' ? 'active' : ''}`}
@@ -86,14 +87,16 @@ function AdminLayout() {
 
           {/* Topbar Actions */}
           <div className="admin-header-actions">
+            <AdminNotifications activeTab={activeTab} onNavigate={setActiveTab} />
+
             {user?.name && (
-              <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontWeight: '500' }}>
-                <i className="fa-solid fa-circle" style={{ color: '#10b981', fontSize: '0.5rem', verticalAlign: 'middle', marginRight: '6px' }}></i>
-                {user.name}
+              <span className="admin-user-chip" title={user.name}>
+                <span className="admin-user-status-dot" aria-hidden="true"></span>
+                <span>{user.name}</span>
               </span>
             )}
 
-            <Link to="/" className="user-btn">
+            <Link to="/" className="user-btn admin-action-btn">
               <i className="fa-solid fa-arrow-left"></i> Exit Dashboard
             </Link>
 
@@ -102,8 +105,9 @@ function AdminLayout() {
                 logout();
                 navigate('/');
               }}
-              className="user-btn"
+              className="user-btn admin-action-btn admin-logout-btn"
               title="Log Out"
+              aria-label="Log Out"
             >
               <i className="fa-solid fa-right-from-bracket"></i>
             </button>
