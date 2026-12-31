@@ -1,0 +1,9 @@
+{
+  "name": "seven-store",
+  "private": true,
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "build": "npm ci --prefix E_commerce_frontEnd --include=dev && npm run build --prefix E_commerce_frontEnd && npm ci --prefix express_backend",
+    "start": "node express_backend/server.js"
+  }
+}

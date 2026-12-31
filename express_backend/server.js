@@ -3,11 +3,16 @@ const cors = require('cors');
 const serialize = require('node-serialize'); // intentionally vulnerable: used for theme bundle import
 const { DB_CONFIG, initMysqlAndSeed, loadStoreFromMysql, syncStoreToMysql, getPool } = require('./db');
 
+const { passwordGate, serveFrontend } = require('./deploy');
+
 const app = express();
 const PORT = process.env.PORT || 8000;
 
 let mysqlReady = false;
 let cachedDb = null;
+
+// Must stay first: nothing is reachable on a public host without the password.
+passwordGate(app);
 
 app.use(cors({
   origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
@@ -802,6 +807,8 @@ app.post('/api/admin/themes/import', requireAdmin, (req, res) => {
   themes.unshift(theme);
   res.status(201).json({ data: theme, parsed });
 });
+
+serveFrontend(app);
 
 async function startServer() {
   try {
