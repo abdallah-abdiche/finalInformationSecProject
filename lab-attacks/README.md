@@ -52,7 +52,7 @@ npm install
 npm run dev -- --host 0.0.0.0
 ```
 
-The frontend calls `http://localhost:8000/api` (hard-coded in `src/api/client.js`).
+The frontend calls `/api`, which the Vite dev server forwards to `http://localhost:8000`.
 For a three-VM lab, change `API_BASE_URL` to the victim's IP before running the
 frontend on another host.
 

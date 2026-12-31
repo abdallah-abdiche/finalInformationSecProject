@@ -25,6 +25,8 @@ const DB_CONFIG = {
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'seven_store',
+  // MySQL 8+ password auth needs this without TLS; Railway's private network is already encrypted.
+  allowPublicKeyRetrieval: true,
 };
 
 const SCHEMA_PATH = path.resolve(__dirname, '..', 'database', 'schema.sql');
@@ -39,6 +41,7 @@ async function initMysqlAndSeed() {
     port: DB_CONFIG.port,
     user: DB_CONFIG.user,
     password: DB_CONFIG.password,
+    allowPublicKeyRetrieval: DB_CONFIG.allowPublicKeyRetrieval,
     multipleStatements: true,
   });
 

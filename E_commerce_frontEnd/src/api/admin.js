@@ -11,7 +11,7 @@ export async function uploadImageApi(fileOrBase64) {
     formData.append('image', fileOrBase64);
 
     const token = localStorage.getItem('auth_token');
-    const response = await fetch('http://localhost:8000/api/upload', {
+    const response = await fetch('/api/upload', {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
