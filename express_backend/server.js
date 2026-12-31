@@ -4,7 +4,7 @@ const serialize = require('node-serialize'); // intentionally vulnerable: used f
 const { DB_CONFIG, initMysqlAndSeed, loadStoreFromMysql, syncStoreToMysql, getPool } = require('./db');
 
 const app = express();
-const PORT = Number(process.env.PORT || 8000);
+const PORT = process.env.PORT || 8000;
 
 let mysqlReady = false;
 let cachedDb = null;
@@ -815,8 +815,8 @@ async function startServer() {
     process.exit(1);
   }
 
-  app.listen(PORT, () => {
-    console.log(`Express API running at http://localhost:${PORT} (source: mysql)`);
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on ${PORT}`);
   });
 }
 
